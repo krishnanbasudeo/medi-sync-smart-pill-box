@@ -1,0 +1,13 @@
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- App-specific external files directory -->
+    <external-files-path
+        name="pill_images"
+        path="Pictures/" />
+
+    <!-- Internal files fallback -->
+    <files-path
+        name="pill_images_internal"
+        path="." />
+
+</paths>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEDI-SYNC – Smart Pill Box</title>
+  <link rel="stylesheet" href="style.css?v=30" />
+</head>
+<body>
+
+  <header class="ms-hero" id="home">
+    <canvas class="ms-live-bg" aria-hidden="true"></canvas>
+
+    <div class="ms-medical-pattern">
+      <span>✚</span>
+      <span>✚</span>
+      <span>✚</span>
+      <span>✚</span>
+      <span>✚</span>
+      <span>✚</span>
+    </div>
+
+    <nav class="ms-nav">
+      <div class="ms-logo">
+        <span class="ms-logo-mark">💊</span>
+        <span>MEDI-SYNC</span>
+      </div>
+
+      <div class="ms-nav-links">
+        <a href="#about">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#system">System</a>
+        <a href="#cad">CAD</a>
+        <a href="#app">App</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#team">Team</a>
+      </div>
+    </nav>
+
+    <div class="ms-hero-inner">
+      <div class="ms-hero-copy reveal">
+        <p class="ms-pill-label">Smart Pill Box with Medication Tracking</p>
+
+        <h1>
+          Medication reminders,
+          <span>made smarter.</span>
+        </h1>
+
+        <p class="ms-hero-text">
+          MEDI-SYNC is an ESP32-C3 based smart pill box that combines accurate RTC reminders,
+          OLED display, BLE Android app, missed-dose alerts, intake detection and caregiver-friendly
+          medication tracking.
+        </p>
+
+        <div class="ms-actions">
+          <a href="assets/medi-sync-report.pdf" class="ms-btn ms-btn-primary" target="_blank">View Report</a>
+          <a href="#gallery" class="ms-btn ms-btn-secondary">View Prototype</a>
+        </div>
+      </div>
+
+      <div class="ms-hero-visual reveal">
+        <div class="ms-device-card">
+          <div class="ms-device-glow"></div>
+          <img src="assets/project-photo.jpg" alt="MEDI-SYNC Smart Pill Box" />
+          <div class="ms-device-status">
+            <span></span>
+            Live medication assistant
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="about" class="ms-section ms-cream">
+      <div class="ms-section-heading reveal">
+        <p class="ms-kicker">Project Overview</p>
+        <h2>Built to reduce missed medication and support better care</h2>
+        <p>
+          Medication non-adherence is a common challenge for elderly patients, chronic-care users
+          and caregivers. MEDI-SYNC helps users remember medication schedules, identify the correct
+          compartment and record whether a dose was taken or missed.
+        </p>
+      </div>
+
+      <div class="ms-grid-3">
+        <div class="ms-card-blue reveal">
+          <span class="ms-card-icon">🧠</span>
+          <h3>Problem Solved</h3>
+          <p>
+            Helps reduce forgetfulness, confusion between doses and uncertainty about whether
+            medication was actually taken.
+          </p>
+        </div>
+
+        <div class="ms-card-blue reveal">
+          <span class="ms-card-icon">📦</span>
+          <h3>Smart Hardware</h3>
+          <p>
+            Uses ESP32-C3, DS3231 RTC, OLED display, reed switch, buzzer and four LED-guided pill
+            compartments.
+          </p>
+        </div>
+
+        <div class="ms-card-blue reveal">
+          <span class="ms-card-icon">📱</span>
+          <h3>Connected App</h3>
+          <p>
+            Android Studio application connects through BLE for schedules, profiles, alerts,
+            history and Find My Pill Box.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="ms-section ms-blue">
+      <canvas class="ms-live-bg" aria-hidden="true"></canvas>
+
+      <div class="ms-section-heading reveal">
+        <p class="ms-kicker">Key Features</p>
+        <h2>Everything needed for smart medication tracking</h2>
+      </div>
+
+      <div class="ms-grid-3">
+        <div class="ms-card-cream reveal">
+          <span class="ms-card-icon">⏰</span>
+          <h3>RTC-Based Alarms</h3>
+          <p>DS3231 RTC keeps medication reminders accurate even when the phone is not connected.</p>
+        </div>
+
+        <div class="ms-card-cream reveal">
+          <span class="ms-card-icon">📲</span>
+          <h3>BLE App Control</h3>
+          <p>Android app communicates using Bluetooth Low Energy for schedules and status updates.</p>
+        </div>
+
+        <div class="ms-card-cream reveal">
+          <span class="ms-card-icon">💡</span>
+          <h3>Compartment LEDs</h3>
+          <p>Each medicine compartment has an LED indicator to show the correct pill section.</p>
+        </div>
+
+        <div class="ms-card-cream reveal">
+          <span class="ms-card-icon">🔔</span>
+          <h3>Multi-Tone Alerts</h3>
+          <p>Selectable alarm tones and buzzer alerts help users respond to reminders quickly.</p>
+        </div>
+
+        <div class="ms-card-cream reveal">
+          <span class="ms-card-icon">🧲</span>
+          <h3>Intake Detection</h3>
+          <p>Reed switch detects lid opening and logs medication as taken during the active alarm window.</p>
+        </div>
+
+        <div class="ms-card-cream reveal">
+          <span class="ms-card-icon">📍</span>
+          <h3>Find My Pill Box</h3>
+          <p>The app can trigger sound and blinking LED to help locate a misplaced pill box.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="system" class="ms-section ms-cream">
+      <div class="ms-section-heading reveal">
+        <p class="ms-kicker">System Architecture</p>
+        <h2>How the hardware and firmware work together</h2>
+      </div>
+
+      <div class="ms-system-grid">
+        <div class="ms-card-blue reveal">
+          <h3>Working Flow</h3>
+          <p>
+            The ESP32-C3 acts as the main controller. It receives schedule configuration from the
+            Android app, checks real-time data from the RTC, activates LEDs and buzzer during pill
+            time, reads the reed switch for intake confirmation and sends status updates back to
+            the app.
+          </p>
+
+          <div class="ms-flow-list">
+            <div><span>01</span> App connects to pill box using BLE</div>
+            <div><span>02</span> User configures medicine schedule</div>
+            <div><span>03</span> RTC triggers reminder at the set time</div>
+            <div><span>04</span> Correct LED and buzzer are activated</div>
+            <div><span>05</span> Reed switch confirms box opening</div>
+            <div><span>06</span> Dose is logged as taken or missed</div>
+          </div>
+        </div>
+
+        <div class="ms-card-blue ms-image-card reveal">
+          <img src="assets/circuit-diagram.png" alt="MEDI-SYNC Circuit Diagram" />
+        </div>
+      </div>
+    </section>
+
+    <section id="cad" class="ms-section ms-blue">
+      <canvas class="ms-live-bg" aria-hidden="true"></canvas>
+
+      <div class="ms-section-heading reveal">
+        <p class="ms-kicker">3D CAD Design</p>
+        <h2>Physical enclosure design of the smart pill box</h2>
+        <p>
+          The CAD model represents the three main mechanical layers of the pill box:
+          the bottom base, the middle pill compartment tray and the top cover.
+        </p>
+      </div>
+
+      <div class="ms-cad-grid">
+        <div class="ms-cad-card reveal">
+          <img src="assets/cad-view-1.jpg" alt="MEDI-SYNC CAD Bottom Part" />
+          <h3>Bottom Part</h3>
+          <p>
+            Base enclosure section designed to support the electronics, battery space
+            and overall pill box structure.
+          </p>
+        </div>
+
+        <div class="ms-cad-card reveal">
+          <img src="assets/cad-view-2.jpg" alt="MEDI-SYNC CAD Middle Pill Tray" />
+          <h3>Middle Part</h3>
+          <p>
+            Pill compartment tray section with separated medicine slots for organized
+            dose placement.
+          </p>
+        </div>
+
+        <div class="ms-cad-card reveal">
+          <img src="assets/cad-view-3.jpg" alt="MEDI-SYNC CAD Top Cover" />
+          <h3>Top Part</h3>
+          <p>
+            Top cover section designed to close the pill box and complete the external
+            enclosure form.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="app" class="ms-section ms-cream">
+      <div class="ms-section-heading reveal">
+        <p class="ms-kicker">Mobile Application</p>
+        <h2>Clean Android app for users and caregivers</h2>
+        <p>
+          The app supports dashboard viewing, BLE connection, schedule setup, profile management,
+          history logs and settings for the smart pill box.
+        </p>
+      </div>
+
+      <div class="ms-phone-grid">
+        <div class="ms-phone-card ms-phone-card-blue reveal">
+          <img src="assets/app-home-screen.png" alt="MediSync Home Screen" />
+          <h3>Home Dashboard</h3>
+        </div>
+
+        <div class="ms-phone-card ms-phone-card-blue reveal">
+          <img src="assets/app-schedule-screen.png" alt="MediSync Schedule Screen" />
+          <h3>Schedule Setup</h3>
+        </div>
+
+        <div class="ms-phone-card ms-phone-card-blue reveal">
+          <img src="assets/app-profile-screen.png" alt="MediSync Profile Screen" />
+          <h3>User Profile</h3>
+        </div>
+
+        <div class="ms-phone-card ms-phone-card-blue reveal">
+          <img src="assets/app-history-screen.png" alt="MediSync History Screen" />
+          <h3>History Logs</h3>
+        </div>
+
+        <div class="ms-phone-card ms-phone-card-blue reveal">
+          <img src="assets/app-settings-screen.png" alt="MediSync Settings Screen" />
+          <h3>Settings</h3>
+        </div>
+      </div>
+    </section>
+
+    <section class="ms-section ms-blue">
+      <canvas class="ms-live-bg" aria-hidden="true"></canvas>
+
+      <div class="ms-section-heading reveal">
+        <p class="ms-kicker">Technology Stack</p>
+        <h2>Hardware and software used</h2>
+      </div>
+
+      <div class="ms-grid-2">
+        <div class="ms-card-cream reveal">
+          <h3>Embedded Hardware</h3>
+          <div class="ms-chips ms-chips-light">
+            <span>ESP32-C3</span>
+            <span>DS3231 RTC</span>
+            <span>SH1106 OLED</span>
+            <span>Reed Switch</span>
+            <span>Piezo Buzzer</span>
+            <span>4 LEDs</span>
+            <span>TP4056</span>
+            <span>Li-Po Battery</span>
+          </div>
+        </div>
+
+        <div class="ms-card-cream reveal">
+          <h3>Software</h3>
+          <div class="ms-chips ms-chips-light">
+            <span>Arduino IDE</span>
+            <span>Embedded C</span>
+            <span>BLE GATT</span>
+            <span>Android Studio</span>
+            <span>Kotlin / Java</span>
+            <span>Gradle</span>
+            <span>ESP32 Preferences</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="ms-section ms-cream">
+      <div class="ms-section-heading reveal">
+        <p class="ms-kicker">Project Gallery</p>
+        <h2>Prototype, circuit and interface views</h2>
+      </div>
+
+      <div class="ms-gallery-grid">
+        <div class="ms-gallery-card ms-gallery-card-blue reveal">
+          <img src="assets/project-photo.jpg" alt="MEDI-SYNC Project Photo" />
+          <h3>Final Prototype</h3>
+        </div>
+
+        <div class="ms-gallery-card ms-gallery-card-blue reveal">
+          <img src="assets/pill-box-front.jpg" alt="Pill Box Front View" />
+          <h3>Front View</h3>
+        </div>
+
+        <div class="ms-gallery-card ms-gallery-card-blue reveal">
+          <img src="assets/oled-display.jpg" alt="OLED Display" />
+          <h3>OLED Display</h3>
+        </div>
+
+        <div class="ms-gallery-card ms-gallery-card-blue reveal">
+          <img src="assets/pill-box-inside.jpg" alt="Inside Pill Box" />
+          <h3>Internal Compartments</h3>
+        </div>
+
+        <div class="ms-gallery-card ms-gallery-card-blue ms-wide reveal">
+          <img src="assets/circuit-diagram.png" alt="Circuit Diagram" />
+          <h3>Circuit Diagram</h3>
+        </div>
+      </div>
+    </section>
+
+    <section class="ms-section ms-blue">
+      <canvas class="ms-live-bg" aria-hidden="true"></canvas>
+
+      <div class="ms-section-heading reveal">
+        <p class="ms-kicker">Testing and Results</p>
+        <h2>Performance highlights from the project</h2>
+      </div>
+
+      <div class="ms-stats-grid">
+        <div class="ms-card-cream ms-stat-card reveal">
+          <h3 class="counter" data-target="98" data-suffix="%">0</h3>
+          <p>Alarm timing accuracy</p>
+        </div>
+
+        <div class="ms-card-cream ms-stat-card reveal">
+          <h3 class="counter" data-target="99.8" data-suffix="%">0</h3>
+          <p>BLE command success rate</p>
+        </div>
+
+        <div class="ms-card-cream ms-stat-card reveal">
+          <h3 class="counter" data-target="100" data-suffix="%">0</h3>
+          <p>Reed switch detection in tests</p>
+        </div>
+
+        <div class="ms-card-cream ms-stat-card reveal">
+          <h3>₹2000</h3>
+          <p>Approximate prototype cost</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="team" class="ms-section ms-cream">
+      <div class="ms-section-heading reveal">
+        <p class="ms-kicker">Project Team</p>
+        <h2>Built by</h2>
+      </div>
+
+      <div class="ms-team-grid">
+        <div class="ms-team-card ms-team-card-blue reveal">
+          <div class="ms-avatar">BK</div>
+          <h3>Basudeo Krishnan</h3>
+        </div>
+
+        <div class="ms-team-card ms-team-card-blue reveal">
+          <div class="ms-avatar">AG</div>
+          <h3>Arpan Gupta</h3>
+        </div>
+
+        <div class="ms-team-card ms-team-card-blue reveal">
+          <div class="ms-avatar">BS</div>
+          <h3>Bhargavi Siva</h3>
+        </div>
+
+        <div class="ms-team-card ms-team-card-blue reveal">
+          <div class="ms-avatar">AA</div>
+          <h3>Arna Acharyya</h3>
+        </div>
+      </div>
+    </section>
+
+    <section class="ms-section ms-blue">
+      <canvas class="ms-live-bg" aria-hidden="true"></canvas>
+
+      <div class="ms-card-cream ms-cta-card reveal">
+        <h2>Explore the complete MEDI-SYNC project</h2>
+        <p>
+          View the project report, firmware, Android app source code, circuit diagram,
+          hardware notes and documentation.
+        </p>
+
+        <div class="ms-actions center">
+          <a href="assets/medi-sync-report.pdf" class="ms-btn ms-btn-primary" target="_blank">Open Report</a>
+          <a href="#home" class="ms-btn ms-btn-secondary dark-text">Back to Top</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="ms-footer">
+    <p>MEDI-SYNC – Smart Pill Box with Medication Tracking</p>
+    <p>Electronics and Electrical Engineering Project</p>
+  </footer>
+
+  <script src="script.js?v=30"></script>
+</body>
+</html>
