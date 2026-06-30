@@ -155,10 +155,10 @@ The pill box enclosure is designed in three main mechanical layers:
 
 | Test Parameter             | Result |
 | -------------------------- | ------ |
-| Alarm Timing Accuracy      | 96%    |
+| Alarm Timing Accuracy      | 98%    |
 | BLE Command Success Rate   | 99.8%  |
 | Reed Switch Detection      | 100%   |
-| Approximate Prototype Cost | ₹1570  |
+| Approximate Prototype Cost | ₹2000  |
 
 ---
 
@@ -216,10 +216,10 @@ The website includes:
 
 ## Team Members
 
-* Arna Acharyya
-* Arpan Gupta
 * Basudeo Krishnan
+* Arpan Gupta
 * Bhargavi Siva
+* Arna Acharyya
 
 ---
 
